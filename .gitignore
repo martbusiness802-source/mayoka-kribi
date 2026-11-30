@@ -1,0 +1,6 @@
+node_modules
+dist
+public/assets/world
+public/assets/img
+public/assets/og.jpg
+.vercel
