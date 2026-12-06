@@ -1124,6 +1124,10 @@ html {
     grid-template-columns: 1fr;
   }
 
+  .mk-footer__word {
+    font-size: 15.5vw;
+  }
+
   .mk-suites__preview {
     position: relative;
     top: 0;
