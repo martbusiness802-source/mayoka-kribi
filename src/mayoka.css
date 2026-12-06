@@ -21,6 +21,7 @@ html {
 }
 
 .mk-page {
+  overflow-x: clip;
   background: var(--mk-night);
   color: var(--mk-ivory);
   font-family: var(--mk-sans);
@@ -1027,12 +1028,51 @@ html {
     display: none;
   }
 
+  /* The desktop halo reaches 7rem past the copy: on a phone it pushed the
+     page sideways. Keep it inside the screen. */
+  .mk-page .scroll-scrub__copy::before {
+    inset: -3rem -1.25rem -2rem;
+    background: linear-gradient(
+      to top,
+      color-mix(in srgb, var(--mk-night) 70%, transparent) 0%,
+      color-mix(in srgb, var(--mk-night) 35%, transparent) 60%,
+      transparent 100%
+    );
+  }
+
+  .mk-page .scroll-scrub__title {
+    overflow-wrap: break-word;
+  }
+
   .mk-page .scroll-scrub__route {
     display: none;
   }
 
   .mk-manifesto {
     grid-template-columns: 1fr;
+    padding-top: 3.5rem;
+  }
+
+  /* No empty indigo band between the film and the next section */
+  .mk-page .scroll-scrub__stage::after {
+    background:
+      linear-gradient(to bottom, color-mix(in srgb, var(--mk-night) 55%, transparent), transparent 18%),
+      linear-gradient(to top, var(--mk-night) 0%, color-mix(in srgb, var(--mk-night) 60%, transparent) 22%, transparent 45%);
+  }
+
+  /* Lighter effects on phones: smoother scrolling */
+  .mk-header[data-solid="true"] {
+    background: color-mix(in srgb, var(--mk-night) 94%, transparent);
+    backdrop-filter: none;
+  }
+
+  .mk-marquee__track {
+    animation-duration: 60s;
+  }
+
+  .mk-gesture:hover img,
+  .mk-exp-card:hover img {
+    transform: none;
   }
 
   .mk-manifesto__figures {
@@ -1082,6 +1122,10 @@ html {
   .mk-book__form,
   .mk-footer__cols {
     grid-template-columns: 1fr;
+  }
+
+  .mk-footer__word {
+    font-size: 15.5vw;
   }
 
   .mk-suites__preview {

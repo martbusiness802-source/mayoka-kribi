@@ -213,7 +213,7 @@ export function ScrollScrub({
         if (!r.visible && Math.abs(r.current - r.target) < 0.002) continue;
         r.current += (r.target - r.current) * 0.2;
         const t = clamp(r.current, 0, 0.999) * (v.duration || 1);
-        if (Math.abs(v.currentTime - t) > (mobileMq.matches ? 0.02 : 0.008)) {
+        if (Math.abs(v.currentTime - t) > (mobileMq.matches ? 1 / 30 : 0.008)) {
           try {
             v.currentTime = t;
           } catch {
