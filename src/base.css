@@ -9,6 +9,7 @@ body {
   margin: 0;
   background: #0e1830;
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
 
 img {
